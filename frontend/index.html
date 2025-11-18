@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Helsinki Energy Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1>Helsinki Energy Dashboard</h1>
+      <p>Exploring open energy data from the Helsinki Capital region.</p>
+      <div class="tags">
+        <span class="tag">SQL</span>
+        <span class="tag">FastAPI</span>
+        <span class="tag">Open Data</span>
+        <span class="tag">Python</span>
+        <span class="tag">CSS</span>
+        <span class="tag">JavaScript</span>
+        <span class="tag">HTML</span>
+        <span class="tag">Excel</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Overview -->
+    <section class="card">
+      <h2>Total energy consumption over time</h2>
+      <p class="card-subtitle">
+        Sum of all sectors in the Helsinki Capital region (GWh per year).
+      </p>
+      <canvas id="overviewChart"></canvas>
+    </section>
+
+    <!-- City comparison -->
+    <section class="card">
+      <div class="card-header-row">
+        <h2>City comparison</h2>
+        <div class="controls">
+          <label for="yearSelect">Year:</label>
+          <select id="yearSelect"></select>
+        </div>
+      </div>
+      <p class="card-subtitle">
+        Total energy consumption by city in the selected year.
+      </p>
+      <canvas id="cityChart"></canvas>
+    </section>
+
+    <!-- Sector breakdown -->
+    <section class="card">
+      <div class="card-header-row">
+        <h2>Sector breakdown</h2>
+        <div class="controls">
+          <label for="sectorYearSelect">Year:</label>
+          <select id="sectorYearSelect"></select>
+
+          <label for="citySelect">City:</label>
+          <select id="citySelect">
+            <option value="">All</option>
+          </select>
+        </div>
+      </div>
+      <p class="card-subtitle">
+        Share of total energy use by sector in the selected year and city.
+      </p>
+      <canvas id="sectorChart"></canvas>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>
+        Data from Helsinki Region Infoshare: https://hri.fi/data/en_GB/dataset/paakaupunkiseudun-energiankulutus
+      </p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
